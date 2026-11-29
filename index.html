@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoLab | Welcome</title>
+    <link rel="stylesheet" href="studio.css">
+    <script src="auth.js" defer></script>
+</head>
+<body class="auth-page">
+    <header class="Welcome">
+        <p class="eyebrow">CYB325 · CRYPTOGRAPHY LAB</p>
+        <h1>Welcome</h1>
+        <p class="welcome-text">Interactive Cryptography</p>
+    </header>
+
+    <main class="auth-container">
+        <section class="Choose" aria-label="Choose an account action">
+            <button type="button" class="auth-tab active" data-show="loginPanel">Sign In</button>
+            <button type="button" class="auth-tab" data-show="registerPanel">Create Account</button>
+        </section>
+
+        <p id="authMessage" class="message" role="status" aria-live="polite" hidden></p>
+
+        <section id="loginPanel" class="auth-panel active">
+            <h2>Sign In</h2>
+            <p class="panel-description">Continue your cryptography journey.</p>
+            <form method="POST" action="auth.php?action=login" class="auth-form">
+                <input type="hidden" name="csrf_token" value="">
+
+                <label for="loginUsername">Username or Email</label>
+                <input type="text" id="loginUsername" name="username" placeholder="Enter your username or email" autocomplete="username" maxlength="100" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+                <button type="submit" class="btn-submit" disabled>Sign In</button>
+            </form>
+        </section>
+
+        <section id="registerPanel" class="auth-panel">
+            <h2>Create Account</h2>
+            <p class="panel-description">Create an account to save your lab progress.</p>
+            <form method="POST" action="auth.php?action=register" class="auth-form" id="registerForm">
+                <input type="hidden" name="csrf_token" value="">
+
+                <label for="newusername">Username</label>
+                <input type="text" id="newusername" name="username" placeholder="Choose a username" autocomplete="username" minlength="3" maxlength="50" required>
+
+                <label for="addemail">Email</label>
+                <input type="email" id="addemail" name="email" placeholder="Enter your email" autocomplete="email" maxlength="100" required>
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword" name="password" placeholder="8 to 72 characters" autocomplete="new-password" minlength="8" maxlength="72" required>
+
+                <button type="submit" class="btn-submit" disabled>Create Account</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; CYB325</p>
+    </footer>
+</body>
+</html>
